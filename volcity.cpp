@@ -69,15 +69,17 @@ class city
       }
 
       // destroying blocks as they were initialized with pointers
-      // TODO: check with valgrind before submission
+      // TODO: check with valgrind before submission, may not need this at all
       ~city()
       {
+        /*
         map<string,block>::iterator mit;
         size_t i, j;
         for(i = 0; i < board.size(); i++){
             for(j = 0; j < board[i].size(); j++) delete &board[i][j];
+            
         }
-        //for(mit = types.begin(); mit != types.end(); mit++) delete &mit;
+            */
       }
 
       // initialize block types - would be a nice thing to load from a file in the future
@@ -518,7 +520,6 @@ int main(int argc, char *argv[])
         name = yours.getName();
         play = 1;
         skipintro = 1;
-        // TODO: known error, asks for extra cin for no reason when loading like this
     }
 
     else{
@@ -532,16 +533,17 @@ int main(int argc, char *argv[])
 
     // proceed here once play flag is 1, another input switch statement like above
 
-    // Output a story as suggested in lab. Maybe add a tutorial later.
+    // Output a story as suggested in project demo.
     if(skipintro == 0){
         cout << "Mayor of " << name << ":" << endl;
         cout << "   Welcome to the dying city of " << name << "! We've hired you, a world-renowned city planner, to try and revive it.\n";
         cout << "   Are you up to the task?\n";
         cout << name << "> ";
         cin >> strinput;
+        for(i = 0; i < strinput.size(); i++) strinput[i] = tolower(strinput[i]);
         if(strinput == "yes" || strinput == "y") cout << "   Thank you! Here's a map of the city. Good luck!" << endl;
         else if(strinput == "no" || strinput == "n") cout << "   Well, try anyway. Here's a map of the city." << endl;
-        else if (strinput == "maybe") cout << "   Be more confident in yourself! Here's a map of the city. Good luck!" << endl;
+        else if (strinput == "maybe" || strinput == "sure") cout << "   Be more confident in yourself! Here's a map of the city. Good luck!" << endl;
         else cout << "   I didn't quite catch that, but here's a map of the city anyway. Good luck!" << endl;
     }
     yours.print();
@@ -558,7 +560,7 @@ int main(int argc, char *argv[])
             // list commands
             case 'h':
                 cout << "'h' - Help   's' - Save   'q' - Quit   't' - Total stats   'i i j' - Info about tile (i,j)   'b i j' - Edit tile (i,j)"   
-                << "    'd' i j - Destroy tile (i,j)    'e' - Expand board" << endl;
+                << "    'd' i j - Destroy tile (i,j)    'e' - Expand board     'w' - Wait" << endl;
             break;
 
             case 's':

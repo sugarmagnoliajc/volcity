@@ -1,45 +1,32 @@
-# volcity - Initial ideas:
-Begin with a printable rxc board, probably in a 2D-vector
+# Volcity - City Simulation Game
+A simple text-based city simulation game, similar to SimCity.
 
-Each cell can contain an object with information about the building / feature on that cell
+A precompiled .exe is included, but otherwise compile with command "g++ -o volcity volcity.cpp".
 
-ASCII art, at least to begin with (unicode would give us more symbols if we can figure that out)
+## User Manual:
+All game input and output is done in the command line. 'h' can be entered at any point of the game to list commands.
 
 
+Most actions autiomatically advance time and print the updated board.
 
-### Example board section:
+#### Detailed Command List:
+'h' - Help: Print a list of commands
 
-Key: – and | are roads, H - hospital, $ - store, @ - home, . - empty
-```
-   1    2     3   4    5    6    7
-a  –    –     –   |    –    –    H
-b  .    .     @   |    $    .    .    
-c  .    .     @   |    $    .    .   
-…
-```
+'w' - Wait: Advance day, population and money change depending on happiness
 
-### Input/Output
-Have command line prompt running with command ‘h’ to list options and syntax
+'t' - Total Stats: Print information about your city, including population, money...
 
-[command] [row] [col]   
+'i i j' - Info: Detailed information about tile (i,j)  
 
-for example   “info a 7” returns information about a7, which contains the hospital in the example board above
-```
-> info a 7
-Building:   Hospital
-Population: [number]
-…
-```
-Reprint board after every action
+'b i j' - Edit: New building or upgrade existing on tile (i,j)"   
 
-This should give us a good base to build the actual interactions/gameplay on top of
+'d' i j - Destroy: Remove any existing buildings on tile (i,j)   
 
-### Functionality considerations: 
-Board can be expanded easily if we always resize our vector with the empty cell object 
+'e' - Expand: Increase board size (purchase more land)
 
-Most things like the building type, population and how it displays can be stored within the object
+'s' - Save: Will ask for a save file name, then save board state to that file 
 
-### Design considerations: 
-Some buildings could be represented with multiple characters for more detail as long as we keep spacing consistent
+'q' - Quit: Exit game
 
-For example upgraded hospital could look like “=H=” (a huge hospital with multiple wings, use your imagination)
+### Known bugs:
+None.

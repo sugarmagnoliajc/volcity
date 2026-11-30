@@ -268,6 +268,21 @@ class city
 
         cash += 100 * ((double)totalPop/10); // allowance of $100 per 10 people per day, for now
 
+		int temp = totalPop;
+		// linear population assignment
+		for (int i = 0; i < board.size(); i++) {
+            for (int j = 0; j < board[i].size(); j++) {
+                if (board[i][j].maxPop <= temp) {
+					board[i][j].pop = board[i][j].maxPop;
+					temp -= board[i][j].maxPop;
+				}
+				else if (temp > 0) {
+					board[i][j].pop = temp;
+					temp = 0;
+				}
+            }
+		}
+
 
         /*TODO:: 
         1. check if the post-growth pop. exceeds city's maxPop  (DONE)

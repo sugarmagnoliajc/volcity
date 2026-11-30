@@ -262,7 +262,7 @@ class city
 			else {
 				mood = mood + (growth/(totalPop + growth));
 			}
-		}
+		} 
 
 		if((totalPop + growth) <= maxPop) totalPop = totalPop + growth;
 
@@ -283,6 +283,19 @@ class city
             }
 		}
 
+		int parks = 0;
+
+		for (int i = 0; i < board.size(); i++) {
+            for (int j = 0; j < board[i].size(); j++) {
+                if (board[i][j].bType == "Park") {
+					parks++;
+				}
+			}
+		}
+
+		mood += ( ( 1 - sqrt(double(totalPop)/double(maxPop))) / 50 ) + (parks*0.01);
+
+		mood = min(mood, 1.00);
 
         /*TODO:: 
         1. check if the post-growth pop. exceeds city's maxPop  (DONE)

@@ -1,7 +1,11 @@
 # Volcity - City Simulation Game
 A simple text-based city simulation game, similar to SimCity.
 
-A precompiled .exe is included, but otherwise compile with command "g++ -o volcity volcity.cpp".
+A precompiled .exe is included, but otherwise:
+
+1. compile with command "g++ -o volcity volcity.cpp"
+
+2. run with "./volcity"
 
 ## User Manual:
 All game input and output is done in the command line. 'h' can be entered at any point of the game to list commands.
